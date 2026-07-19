@@ -3,61 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book a Music Lesson</title>
+    <title>Hannah Loiselle - Music</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body { 
-            background-color: #0d1117; 
+            /* background texture */
+            background-color: #6fae71; 
+            background-image: radial-gradient(#b0cdb8 1px, transparent 1px);
+            background-size: 20px 20px;
             color: #c9d1d9; 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
             display: flex;
-            justify-content: center;
-            padding: 40px 20px;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-bottom: 60px;
         }
-        .wrapper { max-width: 1000px; width: 100%; }
-        header { margin-bottom: 30px; border-bottom: 1px solid #21262d; padding-bottom: 20px; }
-        h1 { color: #f0f6fc; font-size: 2rem; margin-bottom: 8px; }
-        p { color: #8b949e; font-size: 1rem; }
+
+        /* title banner */
+        .banner {
+            width: 100%;
+            height: 300px;
+            background-image: linear-gradient(rgba(13, 17, 23, 0.5), rgba(13, 17, 23, 0.2)), url('meadow-background.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .banner h1 {
+            color: #f0f6fc;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+
+        /* container for page content with solid background color */
+        .wrapper { 
+            max-width: 1000px; 
+            width: calc(100% - 40px); /* leaves a 20px margin on small screens */
+            margin-top: -50px; /* pulls the page content up slightly over the banner for style */
+            background-color: #daacde; /* foreground color */
+            border: 1px solid #233142;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
         
-        /* cal.com embed */
-        #booking-frame { 
-            width: 100%; 
-            border: 1px solid #30363d; 
-            border-radius: 6px; 
-            overflow: hidden; 
-            background: #161b22;
+        /* navbar styling */
+        .navbar {
+            display: flex;
+            justify-content: flex-start; /* pushes links to the left side since title is in the banner */
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ffffff;
+            margin-bottom: 30px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .nav-btn:hover {
+            color: #f0f6fc;
+            background-color: #a35496;
+        }
+        .nav-btn.active {
+            color: #ffffff;
+            background-color: #b68bd8;
+            font-weight: 500;
+        }
+
+        /* page views */
+        .page-view {
+            display: none;
+        }
+        .page-view.active {
+            display: block;
+        }
+
+        /* view headers */
+        header { margin-bottom: 25px; }
+        h1.view-title { color: #f0f6fc; font-size: 1.75rem; margin-bottom: 8px; }
+        p { color: #ffffff; font-size: 1rem; line-height: 1.5; }
+
+        /* cal.com embed tweaks */
+        #cal-inline {
+            width: 100%;
+            border: 1px solid #30363d;
+            border-radius: 9px;
+            background-color: #a35496;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* about me page styling */
+        .about-content {
+            max-width: 700px;
+        }
+        .about-content h2 {
+            color: #f0f6fc;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            margin-top: 25px;
+        }
+        .about-content h2:first-child {
+            margin-top: 0;
+        }
+        .about-content p {
+            color: #ffffff;
+            margin: 15px;
+        }
+        .about-content ul {
+            margin-left: 20px;
+            color: #8b949e;
+            margin-bottom: 15px;
+        }
+        .about-content li {
+            color: #ffffff;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
         }
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <header>
-            <h1>Private Music Lessons</h1>
-            <p>Select a time block below to automatically coordinate and secure your session.</p>
-        </header>
-
-        <!-- element for calendar -->
-        <div id="booking-frame"></div>
+    <div class="banner">
+        <h1>Hannah Loiselle</h1>
     </div>
 
-    <!-- cal.com API -->
-    <script type="text/javascript">
-    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.q) { cal.q = []; } p(cal, ar); }; })(window, window.Cal || {});
-    
-    Cal("init", { origin: "https://cal.com" });
-    
-    Cal("inline", {
-        elementOrSelector: "#booking-frame",
-        calLink: "jackson-eggerd-aul0go/30min", // cal.com path to lesson event
-        config: { 
-            theme: "dark", 
-            styles: {
-                branding: { 
-                    brandColor: "#58a6ff" // primary color for actions/buttons
-                }
+    <div class="wrapper">
+        <nav class="navbar">
+            <div class="nav-links">
+                <button id="btn-about" class="nav-btn active" onclick="switchPage('about')">About Me</button>
+                <button id="btn-lessons" class="nav-btn" onclick="switchPage('lessons')">Lessons</button>
+            </div>
+        </nav>
+
+        <!-- about me page -->
+        <div id="page-about" class="page-view active">
+            <header>
+                <h1 class="view-title">Hi, I'm Hannah!</h1>
+            </header>
+            <div class="about-content">
+                <p>Insert bio here.</p>
+                <h2>Teaching Philosophy</h2>
+                <p>Insert here.</p>
+                <h2>Example List</h2>
+                <ul>
+                    <li>List of lesson types or subjects covered?</li>
+                    <li>List item 2</li>
+                    <li>List item 3</li>
+                </ul>
+                <h2>Watch Me Perform!</h2>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/X4VbdwhkE10?si=38oisRc5KT_ioy1u" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- lesson scheduling page -->
+        <div id="page-lessons" class="page-view">
+            <header>
+                <h1 class="view-title">Schedule Your Lessons</h1>
+                <p>Please select a time block below.</p>
+            </header>
+
+            <!-- Cal inline embed code begins -->
+            <div id="cal-inline"></div>
+            <script type="text/javascript">
+            (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+            Cal("init", "30min", {origin:"https://app.cal.com"});
+            Cal.config = Cal.config || {};
+            Cal.config.forwardQueryParams = true;
+
+            Cal.ns["30min"]("inline", {
+                elementOrSelector:"#cal-inline",
+                config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"},
+                calLink: "jackson-eggerd-aul0go/30min",
+            });
+
+            Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"month_view"});
+            </script>
+            <!-- Cal inline embed code ends -->
+        </div>
+    </div>
+
+    <!-- nav logic -->
+    <script>
+        function switchPage(pageId) {
+            // hide all
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            // deactivate all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // target selected view and button
+            if (pageId === 'lessons') {
+                document.getElementById('page-lessons').classList.add('active');
+                document.getElementById('btn-lessons').classList.add('active');
+            } else if (pageId === 'about') {
+                document.getElementById('page-about').classList.add('active');
+                document.getElementById('btn-about').classList.add('active');
             }
         }
-    });
     </script>
 </body>
 </html>
