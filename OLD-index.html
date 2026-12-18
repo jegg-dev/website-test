@@ -43,12 +43,23 @@
             text-shadow: 0 4px 12px rgba(0,0,0,0.6);
         }
 
+        /* divider between top banner and page body */
+        .flower-banner {
+            width: 100%;
+            height: 32px;
+            background-image: url('resources/gifs-icons/flower-banner.gif');
+            background-position: center;
+            background-size: auto 100%;
+            position: relative;
+            z-index: 1;
+        }
+
         /* container for page content with solid background color */
         .wrapper { 
             max-width: 1000px; 
-            width: calc(100% - 40px); /* leaves a 20px margin on small screens */
-            margin-top: -50px; /* pulls the page content up slightly over the banner for style */
-            background-color: #daacde; /* foreground color */
+            width: calc(100% - 40px);
+            margin-top: -50px;
+            background-color: #daacde;
             border: 1px solid #233142;
             border-radius: 12px;
             padding: 40px;
@@ -160,6 +171,8 @@
     <div class="banner">
         <h1>Hannah Loiselle</h1>
     </div>
+
+    <div class="flower-banner"></div>
 
     <div class="wrapper">
         <nav class="navbar">
