@@ -1,24 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap');
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Fonts */
-h1.glitch-liham {
+/* Fonts and shared colors */
+@font-face {
     font-family: 'Liham';
-    color: #80106b;
-    text-shadow: 0 3px 0 #0cc0df, 0 -3px 0 #ffb3e1;
-    font-size: 5rem;
+    src: url('fonts/Liham.otf') format('opentype');
+    font-display: swap;
+}
+
+:root {
+    --heading-font: 'Liham', Georgia, serif;
+    --menu-font: 'Old Standard', 'Old Standard TT', Georgia, serif;
+    --heading-color: #80106b;
+    --text-color: #ffeaf8;
+    --overlay: rgb(0 0 0 / 50%);
+}
+
+.glitch-liham,
+.glitch-liham-small {
+    font-family: var(--heading-font);
+    color: var(--heading-color);
+    text-shadow: 0 0.04em 0 #0cc0df, 0 -0.04em 0 #ffb3e1;
+    font-size: clamp(2rem, 7vw, 5rem);
+    line-height: 1.1;
     text-align: center;
 }
 
-h1.glitch-liham-small {
-    font-family: 'Liham';
-    color: #80106b;
-    text-shadow: 0 1.5px 0 #0cc0df, 0 -1.5px 0 #ffb3e1;
-    font-size: 3rem;
-    text-align: center;
+.glitch-liham-small {
+    font-size: clamp(1.5rem, 5vw, 3rem);
 }
 
 /* Basic layout options for all page content */
@@ -36,32 +50,30 @@ body {
 }
 
 /* Page-specific background overrides */
-body.page-bio {
-    background-image: url('resources/backgrounds-banners/bio-background.jpg');
+body:is(.page-bio, .page-vision, .page-lessons, .page-comp-arr, .page-resources) {
     background-repeat: no-repeat;
     background-size: cover;
-    background-position-x: center;
+    background-position: center top;
+}
+
+body.page-resources {
+    background-image: url('resources/backgrounds-banners/Music resources Bckgnd.jpg');
+}
+
+body.page-bio {
+    background-image: url('resources/backgrounds-banners/bio-background.jpg');
 }
 
 body.page-vision {
     background-image: url('resources/backgrounds-banners/vision-statement-background.jpg');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position-x: center;
 }
 
 body.page-lessons {
     background-image: url('resources/backgrounds-banners/lessons-background.jpg');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position-x: center;
 }
 
 body.page-comp-arr {
     background-image: url('resources/backgrounds-banners/comp-background.jpg');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position-x: center;
 }
 
 /* Title banner base style */
@@ -78,7 +90,8 @@ body.page-comp-arr {
 
 /* Page-specific banner images */
 .banner-bio {
-    background-color: #cc7569
+    background-color: #cc7569;
+    justify-content: space-between;
 }
 
 .banner-vision {
@@ -93,12 +106,8 @@ body.page-comp-arr {
     background-image: url('resources/backgrounds-banners/comp-banner.gif');
 }
 
-.banner h1 {
-    color: #f0f6fc;
-    font-size: 3rem;
-    font-weight: 700;
-    letter-spacing: -1px;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+.banner-resources {
+    background-image: url('resources/backgrounds-banners/Music Resources Banner.gif');
 }
 
 .flower-border {
@@ -114,20 +123,18 @@ body.page-comp-arr {
 
 /* Container for page content */
 .wrapper {
-    width: 70%;
+    width: min(80%, 1100px);
+    overflow-wrap: anywhere;
     margin-top: -150px;
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.0)),
-        url('resources/backgrounds-banners/tiles-background.png');
-    background-size: auto, 200px;
-    background-repeat: no-repeat, round;
+    background: url('resources/backgrounds-banners/tiles-background.png') 0 0 / 200px round;
+
     border: 1px solid #233142;
-    padding: 40px;
+    padding: clamp(1rem, 4vw, 2.5rem);
     position: relative;
     z-index: 2;
 }
 
-/* Container for menu fixed to the left */
+/* Container for menu positioned to the left on desktop */
 .floating-menu {
     position: absolute;
     top: 25%;
@@ -144,7 +151,7 @@ body.page-comp-arr {
     align-items: center;
     padding: 4px 14px;
     text-decoration: none;
-    font-family: 'Old Standard';
+    font-family: var(--menu-font);
     font-size: 1rem;
     color: #ffffff;
 
@@ -167,7 +174,8 @@ body.page-comp-arr {
 }
 
 /* Control menu hover state here */
-.menu-tab:hover {
+.menu-tab:hover,
+.menu-tab:focus-visible {
     filter: brightness(1.15);
 }
 
@@ -180,81 +188,53 @@ header {
     margin-bottom: 25px;
 }
 
-h1.view-title {
-    color: #f0f6fc;
-    font-size: 1.75rem;
-    margin-bottom: 8px;
-}
-
 p {
-    color: #ffeaf8;
+    color: var(--text-color);
     font-size: 1rem;
-    font-family: 'Courier New';
+    font-family: 'Courier New', monospace;
     font-weight: bold;
     line-height: 1.5;
     text-indent: 1.2em;
 }
 
-/* Bio content */
-.bio-content {
-    margin-left: 15%;
-    margin-right: 15%;
+/* Shared page content */
+.content p {
+    background-color: var(--overlay);
+    box-shadow: 0 0 30px 15px var(--overlay);
 }
 
-.bio-content h2 {
-    color: #f0f6fc;
-    margin-bottom: 15px;
-    font-size: 1.4rem;
-    margin-top: 25px;
+.contact {
+    text-align: center;
+    text-indent: 0;
 }
 
-.bio-content h2:first-child {
-    margin-top: 0;
+/* Leave room for the menu on desktop */
+.content,
+#cal-inline {
+    width: min(70%, 100% - 230px);
+    margin-inline: auto;
 }
 
 .bio-content p {
-    margin: 15px;
-    background-color: rgb(0, 0, 0, 0.5);
-    box-shadow: 0 0 30px 15px rgb(0, 0, 0, 0.5);
+    margin-block: 15px;
 }
 
-.bio-content ul {
-    margin-left: 20px;
-    color: #8b949e;
-    margin-bottom: 15px;
+/* Instrument decorations in the bio banner */
+.banner-bio .decoration {
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
 }
 
-.bio-content li {
-    color: #ffffff;
-    margin-bottom: 8px;
-    line-height: 1.5;
-}
-
-/* Lessons content */
-.lessons-content {
-    margin-left: 0%;
-    margin-right: 0%;
-}
-
-.lessons-content p {
-    background-color: rgb(0, 0, 0, 0.5);
-    box-shadow: 0 0 30px 15px rgb(0, 0, 0, 0.5);
-}
-
-.comp-arr-content {
-    margin-left: 0%;
-    margin-right: 0%;
-}
-
-.comp-arr-content p {
-    background-color: rgb(0, 0, 0, 0.5);
-    box-shadow: 0 0 30px 15px rgb(0, 0, 0, 0.5);
+/* Keep the bio wrapper below the instruments */
+.page-bio .wrapper {
+    margin-top: -32px;
 }
 
 .comp-arr-content h2 {
-    font-family: 'Liham';
+    font-family: var(--heading-font);
     color: white;
-    font-size: 3rem;
+    font-size: clamp(1.2rem, 4vw, 2.5rem);
     text-align: center;
 }
 
@@ -286,10 +266,71 @@ p {
 
 /* Cal.com embed */
 #cal-inline {
-    width: 100%;
     border: 1px solid #30363d;
     border-radius: 9px;
     background-color: #a35496;
     color: #ffffff;
     overflow: hidden;
+}
+
+/* Tablet and mobile layout */
+@media (max-width: 1000px) {
+    .banner {
+        height: 140px;
+    }
+
+    .wrapper {
+        width: 94%;
+        padding: clamp(16px, 4vw, 24px);
+        margin-top: -75px;
+    }
+
+    .content,
+    #cal-inline {
+        width: 100%;
+    }
+
+    .header-tab {
+        display: none;
+    }
+
+    /* Move menu tabs below the page title */
+    .floating-menu {
+        position: static;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .menu-tab {
+        transform: none;
+        justify-content: center;
+        text-align: center;
+        min-height: 48px;
+        padding: 8px;
+        gap: 4px;
+    }
+
+    .menu-tab:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .social-footer {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .social-footer img {
+        width: 48px;
+        height: auto;
+    }
+}
+
+/* Stack menu tabs on small phones */
+@media (max-width: 440px) {
+    .floating-menu {
+        grid-template-columns: 1fr;
+    }
 }
